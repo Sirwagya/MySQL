@@ -1,6 +1,18 @@
-# SQL learning roadmap
+# Learning roadmap after DBMS
 
-The practice files already cover CRUD, constraints, joins, subqueries, CTEs, window functions, views, and basic indexing. Use the PostgreSQL videos and comments dataset as the main practice project, then repeat the important exercises in MySQL.
+Use the PostgreSQL channels, videos and comments tables as the database for a **Video Comments API**. FastAPI is the suggested backend because it lets you continue your existing Python practice.
+
+## Build and run a backend
+
+1. **HTTP and REST.** Learn request methods, path and query parameters, validation, and status codes. Build `GET /videos/{id}/comments` with a stable sort and bounded pagination. Return an empty list for a video with zero comments and a 404 for a missing video.
+2. **Database access and migrations.** Use parameterized queries, manage connection lifetimes, and define transaction boundaries for writes. Add `POST /videos/{id}/comments` and a migration that keeps replies on the correct video.
+3. **Authentication, authorization, and tests.** Verify caller identity and check comment ownership before edits or deletes. Add integration tests for the API and its database, including invalid replies, missing videos, and unauthorized writes.
+4. **Deployment and observability.** Run the API and PostgreSQL with Docker Compose. Add a health endpoint, structured request logs, and a test workflow in GitHub Actions. Deploy a staging environment with a migrations step.
+5. **System design.** Measure request latency under concurrent traffic and find the first bottleneck. Practice timeouts and retries, then design a cache for popular video threads and a background job for notifications. Document cache invalidation and how the worker avoids sending a duplicate notification.
+
+For the first milestone, run one endpoint against the existing seed data and test the success, empty, and missing-video cases. [FastAPI database tutorial](https://fastapi.tiangolo.com/tutorial/sql-databases/) · [FastAPI testing](https://fastapi.tiangolo.com/tutorial/testing/) · [Docker Compose quickstart](https://docs.docker.com/compose/gettingstarted/)
+
+## Keep these SQL exercises as reference
 
 1. **Join correctness and NULLs.** Rewrite the `NATURAL JOIN` examples with explicit join conditions. Find channels with zero videos using `NOT EXISTS`. Test whether `COUNT(*)` and `COUNT(v.video_id)` give the same result for those channels. Check for duplicate rows when joining videos and comments.
 2. **Window functions and recursive CTEs.** Get the three newest comments per video with `ROW_NUMBER()`. Give the ordering a tie-breaker. Use a recursive CTE to return a comment thread with depth and a stable path.

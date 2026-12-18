@@ -18,73 +18,109 @@
 -- The queries at the bottom compute class and attribute frequencies,
 -- the first step of entropy / information-gain calculations.
 -- ============================================================================
-
 USE semB1;
 
+
 CREATE TABLE hostel_food_decisions (
-    day VARCHAR(5) PRIMARY KEY,
-    mess_food VARCHAR(10),
-    day_type VARCHAR(10),
-    exam_tomorrow VARCHAR(3),
-    pocket_money VARCHAR(10),
-    order_food VARCHAR(3)
+  day VARCHAR(5) PRIMARY KEY,
+  mess_food VARCHAR(10),
+  day_type VARCHAR(10),
+  exam_tomorrow VARCHAR(3),
+  pocket_money VARCHAR(10),
+  order_food VARCHAR(3)
 );
 
-INSERT INTO hostel_food_decisions
-(day, mess_food, day_type, exam_tomorrow, pocket_money, order_food)
+
+INSERT INTO
+  hostel_food_decisions (day, mess_food, day_type, exam_tomorrow, pocket_money, order_food)
 VALUES
-('D1',  'Bad',     'Weekend', 'No',  'High', 'Yes'),
-('D2',  'Bad',     'Weekday', 'Yes', 'High', 'Yes'),
-('D3',  'Bad',     'Weekday', 'No',  'Low',  'No'),
-('D4',  'Bad',     'Weekend', 'Yes', 'Low',  'No'),
-('D5',  'Bad',     'Weekday', 'No',  'High', 'Yes'),
-('D6',  'Good',    'Weekend', 'No',  'High', 'No'),
-('D7',  'Good',    'Weekday', 'Yes', 'Low',  'No'),
-('D8',  'Good',    'Weekday', 'No',  'High', 'No'),
-('D9',  'Good',    'Weekend', 'Yes', 'High', 'No'),
-('D10', 'Average', 'Weekend', 'No',  'Low',  'Yes'),
-('D11', 'Average', 'Weekday', 'Yes', 'High', 'No'),
-('D12', 'Average', 'Weekday', 'No',  'High', 'Yes'),
-('D13', 'Average', 'Weekend', 'Yes', 'Low',  'No'),
-('D14', 'Average', 'Weekday', 'Yes', 'Low',  'No');
+  ('D1', 'Bad', 'Weekend', 'No', 'High', 'Yes'),
+  ('D2', 'Bad', 'Weekday', 'Yes', 'High', 'Yes'),
+  ('D3', 'Bad', 'Weekday', 'No', 'Low', 'No'),
+  ('D4', 'Bad', 'Weekend', 'Yes', 'Low', 'No'),
+  ('D5', 'Bad', 'Weekday', 'No', 'High', 'Yes'),
+  ('D6', 'Good', 'Weekend', 'No', 'High', 'No'),
+  ('D7', 'Good', 'Weekday', 'Yes', 'Low', 'No'),
+  ('D8', 'Good', 'Weekday', 'No', 'High', 'No'),
+  ('D9', 'Good', 'Weekend', 'Yes', 'High', 'No'),
+  ('D10', 'Average', 'Weekend', 'No', 'Low', 'Yes'),
+  ('D11', 'Average', 'Weekday', 'Yes', 'High', 'No'),
+  ('D12', 'Average', 'Weekday', 'No', 'High', 'Yes'),
+  ('D13', 'Average', 'Weekend', 'Yes', 'Low', 'No'),
+  ('D14', 'Average', 'Weekday', 'Yes', 'Low', 'No');
+
 
 -- ---------------------------------------------------------------------------
 -- Frequency analysis: value counts per attribute (for information gain)
 -- ---------------------------------------------------------------------------
+SELECT
+  day_type,
+  COUNT(*)
+FROM
+  hostel_food_decisions
+GROUP BY
+  day_type;
 
-SELECT day_type, COUNT(*)
-FROM hostel_food_decisions
-GROUP BY day_type;
 
-SELECT mess_food, COUNT(*)
-FROM hostel_food_decisions
-GROUP BY mess_food;
+SELECT
+  mess_food,
+  COUNT(*)
+FROM
+  hostel_food_decisions
+GROUP BY
+  mess_food;
 
-SELECT exam_tomorrow, COUNT(*)
-FROM hostel_food_decisions
-GROUP BY exam_tomorrow;
 
-SELECT pocket_money
-FROM hostel_food_decisions
-GROUP BY pocket_money;
+SELECT
+  exam_tomorrow,
+  COUNT(*)
+FROM
+  hostel_food_decisions
+GROUP BY
+  exam_tomorrow;
 
-SELECT order_food, COUNT(*)
-FROM hostel_food_decisions
-GROUP BY order_food;
+
+SELECT
+  pocket_money
+FROM
+  hostel_food_decisions
+GROUP BY
+  pocket_money;
+
+
+SELECT
+  order_food,
+  COUNT(*)
+FROM
+  hostel_food_decisions
+GROUP BY
+  order_food;
+
 
 -- ---------------------------------------------------------------------------
 -- Class distribution conditional on pocket_money = 'Low'
 -- ---------------------------------------------------------------------------
+SELECT
+  *
+FROM
+  hostel_food_decisions
+WHERE
+  pocket_money = 'Low';
 
-SELECT *
-FROM hostel_food_decisions
-WHERE pocket_money = 'Low';
 
-WITH low_money AS (
-    SELECT *
-    FROM hostel_food_decisions
-    WHERE pocket_money = 'Low'
-)
-SELECT order_food, COUNT(*)
-FROM low_money
-GROUP BY order_food;
+WITH
+  low_money AS (
+    SELECT
+      *
+    FROM
+      hostel_food_decisions
+    WHERE
+      pocket_money = 'Low'
+  )
+SELECT
+  order_food,
+  COUNT(*)
+FROM
+  low_money
+GROUP BY
+  order_food;

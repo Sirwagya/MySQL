@@ -10,21 +10,33 @@
 -- The safe-updates guard is disabled for the session to allow the bulk
 -- raise without a key column in the WHERE clause.
 -- ============================================================================
-
 USE subquery_practice;
-SET sql_safe_updates = 0;
+
+
+SET
+  sql_safe_updates = 0;
+
 
 -- Give everyone in the IT department a 10% raise
 UPDATE employees
 NATURAL JOIN departments
-SET salary = salary * 1.1
-WHERE departments.department_name = 'IT';
+SET
+  salary = salary * 1.1
+WHERE
+  departments.department_name = 'IT';
+
 
 -- Verify: show the employees that land in the IT department
-SELECT *
-FROM employees
-WHERE department_id = (
-    SELECT id
-    FROM departments
-    WHERE department_name = 'IT'
-);
+SELECT
+  *
+FROM
+  employees
+WHERE
+  department_id = (
+    SELECT
+      id
+    FROM
+      departments
+    WHERE
+      department_name = 'IT'
+  );
